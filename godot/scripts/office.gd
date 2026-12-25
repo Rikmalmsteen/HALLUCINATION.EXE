@@ -10,6 +10,8 @@ var intelligence = AI.new()
 var audio_hooks: Node
 var room_change: MeshInstance3D
 var indicator: OmniLight3D
+var room_environment: Environment
+var room_light: OmniLight3D
 
 func _ready() -> void:
 	build_room()
@@ -44,7 +46,8 @@ func build_room() -> void:
 	environment.background_color = Color("101714")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("899487")
-	environment.ambient_light_energy = 0.62
+	environment.ambient_light_energy = 0.015
+	room_environment = environment
 	env.environment = environment
 	add_child(env)
 	camera = Camera3D.new()
@@ -54,7 +57,8 @@ func build_room() -> void:
 	camera.fov = 46
 	var light := OmniLight3D.new()
 	light.position = Vector3(-1, 3.8, 2)
-	light.light_energy = 1.4
+	light.light_energy = 0.0
+	room_light = light
 	light.omni_range = 9
 	add_child(light)
 	box(self, "Floor", Vector3(0,-0.12,0), Vector3(9,0.2,9), Color("454a41"))
@@ -123,6 +127,7 @@ func build_terminal() -> void:
 	terminal = Terminal.new()
 	terminal.choice_made.connect(intelligence.decide)
 	terminal.hook_requested.connect(audio_hooks.play_hook)
+	terminal.boot_progress.connect(_reveal_room)
 	viewport.add_child(terminal)
 	var shader_rect := ColorRect.new()
 	shader_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -146,6 +151,12 @@ func build_terminal() -> void:
 	mat.albedo_texture = viewport.get_texture()
 	screen.material_override = mat
 	add_child(screen)
+
+func _reveal_room(seconds: float) -> void:
+	# The CRT is visible first; the office surfaces gradually emerge afterward.
+	var reveal := smoothstep(21.0, 48.0, seconds)
+	room_environment.ambient_light_energy = lerpf(0.015, 0.62, reveal)
+	room_light.light_energy = lerpf(0.0, 1.4, reveal)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouse:

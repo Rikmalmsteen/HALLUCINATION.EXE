@@ -10,6 +10,13 @@ func run() -> void:
 		await process_frame
 		assert(not office.terminal.complete)
 		office.terminal._process(57.0)
+		assert(office.terminal.awaiting_presence)
+		assert(office.terminal.elapsed == 20.0)
+		assert(not office.terminal.complete)
+		office.terminal._process(60.0)
+		assert(office.terminal.elapsed == 20.0)
+		office.terminal._confirm_presence()
+		office.terminal._process(37.0)
 		assert(not office.terminal.complete)
 		office.terminal._process(2.0)
 		assert(office.terminal.complete)
@@ -22,5 +29,5 @@ func run() -> void:
 		assert(office.intelligence.state == choice)
 		office.queue_free()
 		await process_frame
-	print("PASS: boot timing, all decisions, portrait states, room change and decision lock")
+	print("PASS: boot, presence confirmation, room reveal, all decisions, portrait states, room change and decision lock")
 	quit()

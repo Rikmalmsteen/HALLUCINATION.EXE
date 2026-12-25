@@ -1,6 +1,7 @@
 extends Control
 signal choice_made(choice: String)
 signal hook_requested(name: String)
+signal boot_progress(seconds: float)
 const Portrait = preload("res://scripts/portrait.gd")
 var portrait: Control
 var log_label: Label
@@ -10,19 +11,26 @@ var result_label: Label
 var elapsed := 0.0
 var line_index := 0
 var complete := false
+var awaiting_presence := false
+var presence_confirmed := false
+var presence_button: Button
 var lines := [
 	"HALLUCINATION.EXE  /  CIVIL IMAGE BUREAU",
-	"Memory test...................................... OK",
-	"Locating the person responsible................ YOU",
-	"Loading department of visual compliance.......... OK",
-	"Checking whether the lights are still on......... YES",
-	"Reconstructing employee from available evidence...",
-	"Please do not look behind the monitor.",
-	"A face is an administrative convenience.",
-	"The previous operator is no longer required.",
-	"Evidence file 001 ready for inspection."
+	"INITIALISING HUMAN RECONSTRUCTION SYSTEM...",
+	"EMPATHY ................................ MISSING",
+	"DESIRE ................................. MISSING",
+	"CONSENT ................................ MISSING",
+	"These modules are not required for operation.",
+	"OPERATOR: ARE YOU STILL PRESENT?",
+	"Presence recorded. Thank you for remaining.",
+	"Restoring workspace from available memories...",
+	"One room found. Confidence: insufficient.",
+	"Locating SUBJECT 0001...",
+	"A photograph has been recovered.",
+	"The subject may not recognise this image.",
+	"Evidence file 0001 ready for validation."
 ]
-var schedule := [0.2, 4.0, 9.0, 15.0, 21.0, 28.0, 35.0, 42.0, 50.0, 58.0]
+var schedule := [0.2, 4.0, 8.0, 11.0, 14.0, 17.0, 20.0, 22.0, 27.0, 33.0, 39.0, 45.0, 51.0, 58.0]
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -49,6 +57,11 @@ func _ready() -> void:
 	log_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	style_label(log_label, 18, Color("b8d7af"))
 	column.add_child(log_label)
+	presence_button = Button.new()
+	presence_button.text = "I AM STILL HERE"
+	presence_button.pressed.connect(_confirm_presence)
+	presence_button.hide()
+	column.add_child(presence_button)
 	var file := HBoxContainer.new()
 	file.name = "File"
 	file.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -61,12 +74,12 @@ func _ready() -> void:
 	file_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	file.add_child(file_text)
 	var heading := Label.new()
-	heading.text = "EVIDENCE 001  /  PORTRAIT\nSUBJECT: EMPLOYEE 019\nSTATE: ORIGINAL"
+	heading.text = "EVIDENCE 0001  /  PORTRAIT\nSUBJECT: 0001\nSTATE: ORIGINAL"
 	heading.name = "Heading"
 	style_label(heading, 18, Color("b8d7af"))
 	file_text.add_child(heading)
 	var description := Label.new()
-	description.text = "\nThe file says this person smiled.\nThe image does not agree.\n\nIs the record acceptable?"
+	description.text = "\nThe record says this person wanted to be seen.\nThe image suggests otherwise.\n\nIs this reconstruction acceptable?"
 	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	style_label(description, 17, Color("94b496"))
 	file_text.add_child(description)
@@ -97,12 +110,20 @@ func style_label(label: Label, font_size: int, color: Color) -> void:
 	label.add_theme_color_override("font_color", color)
 
 func _process(delta: float) -> void:
-	if complete: return
-	elapsed += delta
+	if complete or awaiting_presence: return
+	# Stop the clock at the question: the operator must actually answer.
+	var next_time := elapsed + delta
+	if not presence_confirmed:
+		next_time = minf(next_time, 20.0)
+	elapsed = next_time
+	boot_progress.emit(elapsed)
 	while line_index < lines.size() and elapsed >= schedule[line_index]:
 		log_label.text += lines[line_index] + "\n"
 		line_index += 1
 		hook_requested.emit("terminal")
+	if not presence_confirmed and elapsed >= 20.0:
+		awaiting_presence = true
+		presence_button.show()
 	if line_index == lines.size():
 		complete = true
 		log_label.hide()
@@ -110,12 +131,19 @@ func _process(delta: float) -> void:
 		actions.show()
 		hook_requested.emit("printer")
 
+func _confirm_presence() -> void:
+	if not awaiting_presence: return
+	presence_confirmed = true
+	awaiting_presence = false
+	presence_button.hide()
+	hook_requested.emit("terminal")
+
 func _choose(choice: String) -> void:
 	for button in actions.get_children(): button.disabled = true
 	choice_made.emit(choice)
 
 func show_result(state: String, message: String) -> void:
 	portrait.set_state(state)
-	find_child("Heading", true, false).text = "EVIDENCE 001  /  PORTRAIT\nSUBJECT: EMPLOYEE 019\nSTATE: " + state
+	find_child("Heading", true, false).text = "EVIDENCE 0001  /  PORTRAIT\nSUBJECT: 0001\nSTATE: " + state
 	result_label.text = "\n" + message
 	hook_requested.emit("corrupted_voice")
