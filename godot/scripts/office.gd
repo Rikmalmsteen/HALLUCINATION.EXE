@@ -13,6 +13,7 @@ var indicator: OmniLight3D
 
 func _ready() -> void:
 	build_room()
+	build_details()
 	build_terminal()
 	intelligence.decided.connect(_on_decided)
 
@@ -82,6 +83,36 @@ func build_room() -> void:
 	add_child(indicator)
 	audio_hooks = Hooks.new()
 	add_child(audio_hooks)
+
+# Replaceable graybox details: a workplace assembled from questionable assumptions.
+func build_details() -> void:
+	var bone := Color("aaa38b")
+	var dark := Color("383d35")
+	# Uneven piles of official paper and a tray on the desk.
+	box(self, "InTray", Vector3(-1.38,1.02,0.12), Vector3(0.65,0.07,0.56), dark)
+	for n in range(5):
+		var page := box(self, "UnfiledDocument", Vector3(-1.38+n*0.015,1.08+n*0.025,0.12), Vector3(0.49,0.018,0.42), bone)
+		page.rotation.y = (n-2) * 0.045
+	box(self, "StampBase", Vector3(1.38,1.05,0.30), Vector3(0.28,0.07,0.22), Color("534037"))
+	box(self, "StampHandle", Vector3(1.38,1.15,0.30), Vector3(0.09,0.16,0.09), Color("38352d"))
+	# The cabinet is too full, the printer has already produced a verdict.
+	box(self, "CabinetTopFile", Vector3(-2.7,1.55,-1.7), Vector3(0.7,0.12,0.56), Color("9b8769"))
+	box(self, "PrinterSlot", Vector3(2.6,1.03,-1.12), Vector3(0.77,0.06,0.05), dark)
+	box(self, "PrinterPaper", Vector3(2.6,1.08,-1.13), Vector3(0.53,0.025,0.46), bone)
+	# Functional-looking fluorescent fixture and wall notice.
+	box(self, "FluorescentHousing", Vector3(0,3.8,-1.3), Vector3(2.8,0.13,0.42), dark)
+	var tube := box(self, "FluorescentTube", Vector3(0,3.71,-1.3), Vector3(2.5,0.04,0.22), Color("d0c8a4"))
+	tube.material_override = material(Color("b5ad88"), true)
+	box(self, "NoticeFrame", Vector3(-2.35,2.7,-2.87), Vector3(0.95,0.75,0.08), dark)
+	box(self, "NoticePaper", Vector3(-2.35,2.7,-2.81), Vector3(0.82,0.62,0.04), bone)
+	for n in range(4):
+		box(self, "NoticeLine", Vector3(-2.35,2.83-n*0.11,-2.78), Vector3(0.55-(n%2)*0.12,0.018,0.01), Color("606054"))
+	# CRT controls and vents give the workstation a physical, worn silhouette.
+	for n in range(5):
+		box(self, "CRT_Vent", Vector3(0.84+n*0.055,1.22,0.45), Vector3(0.025,0.08,0.04), dark)
+	box(self, "PowerSwitch", Vector3(-0.88,1.23,0.51), Vector3(0.12,0.07,0.04), dark)
+	var led := box(self, "PowerLight", Vector3(-0.68,1.23,0.51), Vector3(0.04,0.04,0.03), Color("9cac6b"))
+	led.material_override = material(Color("9cac6b"), true)
 
 func build_terminal() -> void:
 	viewport = SubViewport.new()
