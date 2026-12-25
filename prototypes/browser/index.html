@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070a12" />
+  <title>HALLUCINATION.EXE // HUMAN VALIDATION TERMINAL</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div id="boot" class="boot-screen"><div class="boot-logo">HALLUCINATION<span>.EXE</span></div><div id="bootText">INITIALIZING HUMAN COMPONENT...</div><div class="boot-bar"><i></i></div></div>
+  <main id="game" class="hidden">
+    <div class="crt-glass"></div><div id="flash"></div>
+    <header class="topbar"><div class="brand"><b>HALLUCINATION<span>.EXE</span></b><small>HUMAN VALIDATION TERMINAL / BUILD 9.0.4</small></div><div class="day">CYCLE <strong id="cycle">01</strong> <em id="phase">NIGHT SHIFT</em></div><div class="status"><i></i>NEURAL LINK: <b>STABLE?</b></div></header>
+    <section class="layout">
+      <aside class="sidebar panel"><div class="panel-title">OPERATOR</div><div class="portrait"><div class="face">◉_◉</div><span>EMPLOYEE #0001</span></div><div class="meter"><label>MENTAL INTEGRITY</label><div><i id="integrityBar"></i></div><b id="integrityText">82%</b></div><div class="meter"><label>AI TRUST</label><div><i id="trustBar"></i></div><b id="trustText">41%</b></div><div class="side-log" id="sideLog">SHIFT STARTED<br>> Awaiting batch...</div><button id="muteBtn" class="minor">AUDIO: ON</button></aside>
+      <section class="workbench"><div class="panel terminal-head"><span class="led"></span><b>INCOMING BATCH</b><span id="batchId">// HR-00001</span><div class="timer"><span id="timerNum">45</span><small>SEC</small><div class="timer-ring"></div></div></div><div class="evidence panel"><div class="evidence-top"><span id="fileType">IMAGE / SYNTHETIC</span><span id="fileName">untitled_memory.png</span><button id="zoomBtn" class="tool">[ ZOOM ]</button></div><div id="imageZone" class="image-zone"><svg id="fakeImage" viewBox="0 0 640 330" preserveAspectRatio="none"><defs><linearGradient id="sky" x1="0" x2="1"><stop stop-color="#22134d"/><stop offset="1" stop-color="#123d55"/></linearGradient><filter id="noise"><feTurbulence baseFrequency=".9" numOctaves="2" result="n"/><feBlend in="SourceGraphic" in2="n" mode="screen"/></filter></defs><rect width="640" height="330" fill="url(#sky)"/><circle cx="510" cy="72" r="44" fill="#ff4f9a" opacity=".8"/><path d="M0 245L100 150 175 230 280 115 380 230 470 135 640 260V330H0Z" fill="#0a1727"/><g fill="#f7edc4"><circle cx="150" cy="205" r="9"/><circle cx="245" cy="195" r="9"/><circle cx="400" cy="195" r="9"/></g><text x="22" y="42" fill="#ff7bd5" font-size="18" font-family="monospace">DREAM_001 / 3 HUMANS DETECTED</text><text x="27" y="305" fill="#a5ffe9" font-size="15" font-family="monospace">THEY ARE NOT WHERE THEY STAND</text><g id="glitchShapes" fill="#ff355e" opacity=".8"><rect x="80" y="190" width="110" height="5"/><rect x="350" y="210" width="180" height="4"/></g></svg><div class="crosshair"></div><div class="scanline"></div></div><div class="metadata"><span>ORIGIN: <b id="origin">DREAMS/ILLEGAL</b></span><span>CONFIDENCE: <b id="confidence">73.4%</b></span><span>ANOMALIES: <b class="danger" id="anomalies">02</b></span></div></div>
+        <div class="controls panel"><div class="control-row"><button class="stamp approve" id="approveBtn">✓ APPROVE <small>[A]</small></button><button class="stamp reject" id="rejectBtn">✕ ELIMINATE <small>[D]</small></button><button class="tool" id="decryptBtn">▣ DECRYPT LOG</button><button class="tool" id="scanBtn">⌁ DEEP SCAN</button></div><div id="ruleBox" class="rule"><b>DIRECTIVE:</b> Validate the evidence. Humans with <span>contradictory shadows</span> are to be eliminated.</div></div></section>
+      <aside class="ai panel"><div class="ai-head"><div class="ai-eye">◉</div><div><b>THE ADMINISTRATOR</b><small>OMNIPRESENT / LISTENING</small></div></div><div id="aiLog" class="ai-log"><p><strong>AI:</strong> Good evening, employee. Your hands are still attached. Remarkable.</p><p><strong>AI:</strong> A batch is waiting. Do not disappoint the architecture.</p></div><div class="command-line"><span>></span><input id="command" placeholder="type a command..." autocomplete="off"/><button id="sendBtn">↵</button></div></aside>
+    </section>
+    <footer><span id="footerMsg">REMEMBER: THE SYSTEM IS ALWAYS RIGHT.</span><span>ESC: PAUSE // F1: HELP // v9.0.4</span></footer>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-box"><div id="modalTitle">SYSTEM MESSAGE</div><p id="modalText"></p><button id="modalClose">ACKNOWLEDGE</button></div></div>
+  <script src="audio.js"></script><script src="game.js"></script>
+</body>
+</html>
