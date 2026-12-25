@@ -12,6 +12,7 @@ var room_change: MeshInstance3D
 var indicator: OmniLight3D
 var room_environment: Environment
 var room_light: OmniLight3D
+var reveal_props: Array[Dictionary] = []
 
 func _ready() -> void:
 	build_room()
@@ -37,6 +38,19 @@ func box(parent: Node3D, label: String, pos: Vector3, dimensions: Vector3, color
 	node.material_override = material(color)
 	node.position = pos
 	parent.add_child(node)
+	var timing := {
+		"CRT_Base": 23.0, "CRT_Case": 23.0, "CRT_Bezel": 23.0,
+		"CRT_Vent": 24.0, "PowerSwitch": 24.0, "PowerLight": 24.0,
+		"DeskTop": 27.0, "DeskLeg": 27.0, "Keyboard": 28.0, "Key": 28.0,
+		"FluorescentHousing": 31.0, "FluorescentTube": 31.0,
+		"FilingCabinet": 34.0, "DrawerHandle": 34.0, "CabinetTopFile": 34.0,
+		"Printer": 39.0, "PrinterSlot": 39.0, "PrinterPaper": 39.0,
+		"NoticeFrame": 43.0, "NoticePaper": 43.0, "NoticeLine": 43.0,
+		"InTray": 46.0, "UnfiledDocument": 46.0, "StampBase": 46.0, "StampHandle": 46.0
+	}
+	if timing.has(label):
+		node.visible = false
+		reveal_props.append({"node": node, "at": timing[label]})
 	return node
 
 func build_room() -> void:
@@ -157,6 +171,8 @@ func _reveal_room(seconds: float) -> void:
 	var reveal := smoothstep(21.0, 48.0, seconds)
 	room_environment.ambient_light_energy = lerpf(0.015, 0.62, reveal)
 	room_light.light_energy = lerpf(0.0, 1.4, reveal)
+	for prop in reveal_props:
+		prop.node.visible = seconds >= prop.at
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouse:
