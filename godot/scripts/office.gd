@@ -81,13 +81,12 @@ func build_room() -> void:
 	box(self, "DeskTop", Vector3(0,0.88,0), Vector3(3.8,0.2,1.8), Color("796e5c"))
 	for x in [-1.6, 1.6]:
 		box(self, "DeskLeg", Vector3(x,0.4,0), Vector3(0.16,0.8,1.4), Color("414840"))
-	# Separate named boxes are replaceable with modular Blender props.
-	box(self, "CRT_Base", Vector3(0,1.07,0), Vector3(1.05,0.2,0.85), Color("8a8066"))
-	box(self, "CRT_Case", Vector3(0,1.85,-0.05), Vector3(2.42,1.55,0.95), Color("a69a7c"))
-	box(self, "CRT_Bezel", Vector3(0,1.85,0.44), Vector3(2.22,1.34,0.12), Color("514e40"))
-	box(self, "Keyboard", Vector3(0,1.03,1.12), Vector3(1.55,0.1,0.42), Color("aaa084"))
-	for i in range(12):
-		box(self, "Key", Vector3(-0.67+i*0.12,1.09,1.12), Vector3(0.08,0.035,0.22), Color("756e59"))
+	# Blender workstation is kept separate from the interactive CRT surface.
+	var workstation: Node3D = load("res://assets/workstation/workstation.glb").instantiate()
+	workstation.name = "Workstation"
+	workstation.visible = false
+	add_child(workstation)
+	reveal_props.append({"node": workstation, "at": 23.0})
 	box(self, "FilingCabinet", Vector3(-2.7,0.75,-1.7), Vector3(1,1.5,0.85), Color("7e8172"))
 	for y in [0.35,0.8,1.25]:
 		box(self, "DrawerHandle", Vector3(-2.7,y,-1.25), Vector3(0.3,0.05,0.05), Color("3b4239"))
@@ -125,12 +124,6 @@ func build_details() -> void:
 	box(self, "NoticePaper", Vector3(-2.35,2.7,-2.81), Vector3(0.82,0.62,0.04), bone)
 	for n in range(4):
 		box(self, "NoticeLine", Vector3(-2.35,2.83-n*0.11,-2.78), Vector3(0.55-(n%2)*0.12,0.018,0.01), Color("606054"))
-	# CRT controls and vents give the workstation a physical, worn silhouette.
-	for n in range(5):
-		box(self, "CRT_Vent", Vector3(0.84+n*0.055,1.22,0.45), Vector3(0.025,0.08,0.04), dark)
-	box(self, "PowerSwitch", Vector3(-0.88,1.23,0.51), Vector3(0.12,0.07,0.04), dark)
-	var led := box(self, "PowerLight", Vector3(-0.68,1.23,0.51), Vector3(0.04,0.04,0.03), Color("9cac6b"))
-	led.material_override = material(Color("9cac6b"), true)
 
 func build_terminal() -> void:
 	viewport = SubViewport.new()

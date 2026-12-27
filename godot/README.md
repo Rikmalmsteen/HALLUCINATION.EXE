@@ -9,3 +9,5 @@ Per verificare automaticamente il flusso:
 ```sh
 godot --headless --path . --script res://tests/flow.gd
 ```
+
+Il CRT è un modello Blender separato: `art/source/workstation.blend` è modificabile; `assets/workstation/workstation.glb` è usato nel gioco. Lo script `tools/build_workstation.py` rigenera entrambi con Blender. Il modello è una prima interpretazione low-poly della reference, senza texture di usura definitive.
