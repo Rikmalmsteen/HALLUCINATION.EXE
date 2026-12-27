@@ -24,8 +24,8 @@ Il tempo sotto è il **tempo della sequenza**, non il tempo trascorso dal giocat
 
 ## Dopo la prima decisione
 
-La scelta è definitiva per questa sessione. Il ritratto passa da ORIGINAL a APPROVED, CORRECTED o UNRESOLVED; compare un segno colorato sulla parete e cambia la risposta del sistema. Questa reazione è un segnaposto della stanza-memoria, non ancora una trasformazione narrativa completa.
+La scelta è definitiva per questa sessione. Il ritratto passa da ORIGINAL a APPROVED, CORRECTED o UNRESOLVED e il sistema risponde. A sinistra la stampante fa avanzare una copia della fotografia con il medesimo esito. Sotto il ritratto compare la dicitura «COPY 1 OF 1 / DO NOT DUPLICATE».
 
 ## Stato della realizzazione
 
-La sequenza temporale, il blocco per la presenza, la rivelazione progressiva della stanza e le tre scelte sono implementati nel progetto Godot. Il ritratto è una fotografia fittizia generata per il gioco; le sue trasformazioni restano provvisorie; le trasformazioni della stanza sono provvisorie. Gli agganci audio esistono ma non hanno ancora suoni o voce. La luce cresce mentre CRT, scrivania, armadio, stampante e documenti appaiono in momenti distinti. Il gioco dopo la prima scelta e la vertical slice di dieci minuti sono ancora da costruire.
+La sequenza temporale, il blocco per la presenza, la rivelazione progressiva della stanza, le tre scelte e la stampa sono implementati nel progetto Godot. Il ritratto è una fotografia fittizia generata per il gioco. Le sue trasformazioni sono ancora provvisorie. Gli agganci audio esistono ma non hanno ancora suoni o voce. La luce cresce mentre CRT, scrivania, armadio, stampante e documenti appaiono in momenti distinti. Il gioco dopo la prima scelta e la vertical slice di dieci minuti sono ancora da costruire.

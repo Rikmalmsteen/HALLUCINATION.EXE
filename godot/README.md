@@ -1,10 +1,14 @@
 # HALLUCINATION.EXE — postazione 04
 
-![La postazione in Godot alla comparsa del ritratto](../Desk/original.png)
+![La postazione in Godot alla comparsa del ritratto](../Office/original.png)
+
+**Ufficio** · [Video per telefono](../Office/postazione-04.mp4) · [Scena Blender completa](../Office/Ufficio-CIB.blend) · [Stampante e bacheca](../Office/stampante.png) · [Archivio](../Office/archivio.png)
+
+**In gioco** · [Presenza](../Office/presence.png) · [Dossier](../Office/dossier.png) · [APPROVE](../Office/approved.png) · [REJECT](../Office/corrected.png) · [LEAVE UNRESOLVED](../Office/unresolved.png)
+
+Il video mostra una partita di prova in Godot, dalla conferma di presenza alla stampa. La ricostruzione della stanza è accelerata. La sequenza è muta.
 
 **Scrivania** · [Tre quarti](../Desk/tre-quarti.png) · [Frontale](../Desk/frontale.png) · [Dall'alto](../Desk/piano.png) · [Timbro e registro](../Desk/timbro.png)
-
-**In gioco** · [Conferma di presenza](../Desk/presence.png) · [Primo piano](../Desk/dossier.png) · [Esito di REJECT](../Desk/corrected.png)
 
 **CRT** · [Tre quarti](../CRT/tre-quarti.png) · [Frontale](../CRT/frontale.png) · [Profilo](../CRT/profilo.png)
 
@@ -12,7 +16,45 @@
 
 Apri `project.godot` in Godot 4.7 e premi F5. Al secondo 20 la macchina aspetta il clic su **I AM STILL HERE**. La stanza emerge e il campo si allarga dalla stessa posizione. Al secondo 58, più il tempo di attesa, il CRT mostra il ritratto e tre scelte. **Il tasto destro** alterna la vista della scrivania e il primo piano del vetro dopo la comparsa della scocca. Il tasto sinistro seleziona un pulsante.
 
-La decisione cambia il ritratto e fa comparire un segno sulla parete a destra. Riavvia la scena per esplorare gli altri esiti. La stanza è ancora provvisoria e gli agganci audio sono vuoti. Manopole e interruttori sono elementi scenici.
+Dopo la decisione, la stampante produce una copia della fotografia con lo stesso trattamento mostrato sul CRT e l'esito registrato. Il foglio avanza per 1,23 secondi. Se stai usando il primo piano, premi il tasto destro per rivedere la stanza. Riavvia la scena per esplorare gli altri esiti.
+
+## Modificare l'ufficio
+
+Apri [office.blend](art/source/office.blend) in Blender 4.3.2. I tre sorgenti nella cartella `art/source` sono indipendenti. [Ufficio-CIB.blend](../Office/Ufficio-CIB.blend) riunisce stanza, scrivania e CRT, con texture incorporate, telecamera e luci di studio. Il comando qui sotto rigenera e sovrascrive questa copia. Il vetro riceve il terminale solo in Godot. Le modifiche alla scena completa rimangono in quella copia.
+
+```sh
+blender -b --python-exit-code 1 -P tools/assemble_office.py -- ../Office/Ufficio-CIB.blend
+```
+
+Per aggiornare il gioco, modifica il sorgente del singolo elemento. Conserva i nomi delle raccolte di `office.blend`. L'esportatore ne ricava otto mesh per un totale di 40 938 triangoli. Calcola le ombre di contatto sui vertici dei mobili e incorpora le quattro texture nel GLB. Se sposti la lampada, aggiorna anche la posizione dell'alone in `scripts/office.gd`.
+
+| Raccolta | Comparsa | Contenuto |
+| --- | --- | --- |
+| Shell | 21 s | Intonaco, battiscopa, tubi e scatola elettrica |
+| Chair | 27 s | Schienale in primo piano |
+| Fluorescent | 31 s | Plafoniera sospesa e due tubi |
+| FilingCabinet | 34 s | Schedario, scatole, vaso e pianta |
+| Printer | 39 s | Mobile, stampante e carta a modulo continuo |
+| NoticeBoard | 43 s | Bacheca, moduli, pianta e fotografia |
+| Records | 46 s | Registri rilegati |
+| Printout | Alla scelta | Foglio curvo con le coordinate UV per lo scorrimento della copia |
+
+La carta in uscita ha un materiale assegnato da Godot. Un secondo SubViewport si aggiorna una sola volta e usa la stessa classe `portrait.gd` del monitor. Il testo e le perforazioni sono disegnati da `receipt.gd`. Il foglio resta nascosto nella copia Blender di insieme.
+
+Per esportare il sorgente, rigenerare le viste di dettaglio in Cycles e importare le modifiche, esegui dalla cartella `godot` i comandi seguenti.
+
+```sh
+blender -b art/source/office.blend --python-exit-code 1 -P tools/export_office.py
+blender -b art/source/office.blend --python-exit-code 1 -P tools/render_office.py -- ../Office
+godot --headless --path . --import
+```
+
+Solo per ricostruire il sorgente da zero, usa i comandi seguenti con NumPy, SciPy, Pillow e DejaVu Sans Mono. **Il secondo comando sovrascrive office.blend**. Riesegui l'esportazione se vuoi trasferire il risultato nel gioco.
+
+```sh
+python3 tools/office_surfaces.py ../office_maps
+blender -b --python-exit-code 1 -P tools/build_office.py -- ../office_maps
+```
 
 ## Modificare la scrivania
 
@@ -50,7 +92,7 @@ Per rigenerare le viste del modello e acquisire schermate dal gioco con un displ
 
 ```sh
 blender -b art/source/workstation.blend --python-exit-code 1 -P tools/render_workstation.py -- ../CRT
-godot --path . --audio-driver Dummy --script res://tests/crt_input.gd -- "$PWD/../Desk"
+godot --path . --audio-driver Dummy --script res://tests/crt_input.gd -- "$PWD/../Office"
 ```
 
 Solo per ricostruire da zero il modello parametrico, esegui `blender -b --python-exit-code 1 -P tools/build_workstation.py` prima dell'esportazione. **Questo passaggio sovrascrive il file Blender**, incluse le modifiche manuali.
@@ -62,10 +104,10 @@ godot --headless --path . --script res://tests/flow.gd
 godot --headless --path . --script res://tests/crt_input.gd
 ```
 
-Il primo test controlla la sequenza, la comparsa degli oggetti, il contatto con il piano e il blocco dopo la scelta. Il secondo avanza il tempo della scena, proietta i pulsanti nella finestra, invia eventi del mouse e misura lo scarto in pixel nel terminale. Prova tutte e tre le decisioni, inclusa una in primo piano, e controlla i clic mancati fuori dal tubo.
+Il primo test controlla la sequenza, la comparsa degli oggetti, il contatto con il piano, l’avanzamento della carta e il blocco dopo la scelta. Il secondo avanza il tempo della scena, proietta i pulsanti nella finestra, invia eventi del mouse e misura lo scarto in pixel nel terminale. Prova tutte e tre le decisioni, inclusa una in primo piano, e controlla i clic mancati fuori dal tubo.
 
 ## Confronto con il disegno
 
-La vista di gioco è più frontale della reference per leggere il dossier. Le cassettiere e le targhette interpretano la zona sotto il piano, nascosta nel disegno. I fascicoli sono a sinistra per lasciare libero il registro a destra. Timbro, fogli e cassetti sono statici.
+La vista di gioco è più frontale della reference per leggere il dossier. Le cassettiere e le targhette interpretano la zona sotto il piano, nascosta nel disegno. I fascicoli sono a sinistra per lasciare libero il registro a destra. La seconda maniglia, la pianta priva di ingresso e i numeri ripetuti sulle etichette sono errori intenzionali di ricostruzione. Il coperchio della stampante simula il plexiglas fumé con una superficie opaca riflettente. Le luci supplementari e l'alone della lampada aiutano a mantenere leggibile il terminale in modalità Compatibility. Gli arredi rimangono elementi scenici. La sequenza si conclude con la stampa e gli agganci audio sono ancora vuoti.
 
 Il vetro è leggermente più ampio e il centro è meno bombato per conservare la leggibilità. Il dorso è più arrotondato e le feritoie hanno un fondo scuro chiuso. L'usura è procedurale, quindi la disposizione dei graffi differisce dal disegno. I render in studio usano Cycles. Nel gioco i riflessi sul tubo sono simulati dallo shader e l'occlusione del mobile è calcolata in esportazione.
