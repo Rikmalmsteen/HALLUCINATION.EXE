@@ -1,0 +1,63 @@
+extends "res://tests/crt_input.gd"
+
+# Exercise the new button through the existing 3D glass, from both views.
+func _run() -> void:
+	for choice in RESULTS:
+		office = OFFICE.instantiate()
+		root.add_child(office)
+		var t = office.terminal
+		var stage = office.inspection
+		var appeal = office.appeal
+		t.set_process(false)
+		t._process(20)
+		t._confirm_presence()
+		t._process(38)
+		await _settle("")
+		assert(not appeal.is_processing() and not appeal.hall)
+		assert(_press(t.actions.get_child(RESULTS.find(choice))))
+		stage.set_process(false)
+		appeal.set_process(false)
+		office.paper_feed.custom_step(1.5)
+		stage._process(6.5)
+		appeal._process(4.0)
+		assert(not appeal.offered and not stage.filed)
+		stage._process(2.0)
+		appeal._process(1.7)
+		assert(stage.filed and not appeal.offered)
+		appeal._process(0.11)
+		assert(appeal.offered and not appeal.submitted and not t.presence_button.visible)
+		assert(t.appeal_button.visible and t.appeal_button.position == t.presence_button.position)
+		assert(t.appeal_button.text == t.presence_button.text)
+		if choice == "UNRESOLVED":
+			_zoom()
+		await _settle("")
+		_click(Vector2(4,4))
+		appeal._process(60.0)
+		assert(not appeal.submitted and not appeal.hall)
+		assert(_press(t.appeal_button))
+		assert(appeal.submitted and t.appeal_button.disabled and not appeal.hall.visible)
+		assert(appeal.hall.get_node("Stations").multimesh.instance_count == 129)
+		appeal._process(0.13)
+		assert(not t.appeal_form.visible)
+		appeal._process(1.96)
+		assert(office.get_node("Shell").visible)
+		var view = office.close_up
+		_zoom()
+		assert(office.close_up == view)
+		appeal._process(0.1)
+		assert(not office.get_node("Shell").visible and appeal.hall.visible)
+		appeal._process(6.0)
+		assert(appeal.complete and not office.close_up)
+		assert(office.camera.position.is_equal_approx(appeal.WIDE))
+		_zoom()
+		assert(office.close_up and is_equal_approx(office.camera.fov,17.4))
+		_click(Vector2(20,20))
+		_zoom()
+		assert(not office.close_up and is_equal_approx(office.camera.fov,appeal.ANGLE))
+		assert(office.camera.position.is_equal_approx(appeal.WIDE))
+		assert(t.portrait.state == choice and office.intelligence.state == choice)
+		assert(office.intelligence.locked and stage.filed)
+		office.queue_free()
+		await process_frame
+	print("PASS: voluntary appeal via glass, all verdicts retained, 129 stations, stamp, reveal and zoom")
+	quit()

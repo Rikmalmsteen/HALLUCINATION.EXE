@@ -2,6 +2,10 @@
 
 Prototype and design workspace for a surreal satirical horror game about an AI trying to reconstruct a contradictory human being.
 
+[Watch the appeal with sound](Appeal/shift.mp4) · [Watch Reciprocal Review](Watch/subject-0002.mp4) · [Watch the first decision](Office/postazione-04.mp4) · [Open the Godot project guide and gallery](godot/README.md)
+
+![Station 04 at the first decision in Godot 4](Office/original.png)
+
 ## Current direction
 
 The first playable target is a vertical slice:
@@ -18,6 +22,9 @@ The first playable target is a vertical slice:
 - `codex/START_HERE.md` — implementation brief for Codex Cloud
 - `design/GDD_PROVVISORIO.md` — current game design document
 - `prototypes/browser/` — playable browser prototype
-- `godot/` — reserved for the Godot vertical slice
+- `godot/` — first playable minute, tests, Blender sources and export scripts
+- `Watch/` — post-decision sequence in Godot 4
+- `Appeal/` — the appeals desk, its ruling and the registry hall
+- `Office/` — gameplay captures, a time-compressed silent preview and two prop studies
 
-The browser prototype is a mechanics test. The final game is planned as a Godot 4 hybrid 3D/2D project.
+The browser prototype is a mechanics test. The Godot 4 build prints the first verdict, opens a second file on the operator and lets the operator appeal the inferred consent.
