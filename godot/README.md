@@ -2,6 +2,8 @@
 
 ![La postazione in Godot alla comparsa del ritratto](../Office/original.png)
 
+**Il ricorso** · [Video con audio](../Appeal/shift.mp4) · [Modulo](../Appeal/form.png) · [Timbro](../Appeal/stamp.png) · [Sala](../Appeal/hall.png)
+
 **Esame reciproco** · [Video per telefono](../Watch/subject-0002.mp4) · [Gli occhi](../Watch/eyes.png) · [Il verdetto](../Watch/consent.png)
 
 **Ufficio** · [Video per telefono](../Office/postazione-04.mp4) · [Scena Blender completa](../Office/Ufficio-CIB.blend) · [Stampante e bacheca](../Office/stampante.png) · [Archivio](../Office/archivio.png)
@@ -27,6 +29,16 @@ Dopo la decisione, la stampante produce una copia della fotografia con lo stesso
 Dopo tre secondi di immobilità il terminale deduce il consenso. Il verdetto sul Soggetto 0001 resta quello stampato. I movimenti successivi continuano a guidare gli occhi. La sagoma è disegnata in Godot e reagisce alle coordinate del puntatore nella finestra. Non vengono usati fotocamera o microfono.
 
 Il filmato di questa scena è una cattura muta con movimenti del mouse simulati. `inspection.gd` posiziona due superfici convesse sulle manopole in base ai valori di `build_workstation.py`. `inspection.gdshader` disegna iridi e palpebre e `operator_file.gd` disegna il secondo dossier. Gli occhi appaiono solo in Godot.
+
+## Il ricorso
+
+Quando il terminale deduce il consenso, attendi 1,8 secondi. Il modulo 04-B riconosce il diritto di contestare la decisione. Puoi aspettare senza limiti. Per procedere, conferma di nuovo **I AM STILL HERE**. La macchina interpreta la frase come richiesta di restare al lavoro. Sulla pratica compare **APPROVED** e l'orario di uscita viene cancellato. La prima scelta sul ritratto resta invariata.
+
+La camera arretra per mostrare la sala. Quando termina il movimento, il tasto destro alterna il primo piano della decisione e la sala. Sposta il puntatore per cambiare lo sguardo dell'occhio sulla parete.
+
+La scena usa Godot 4.7. Il codice in `scripts/appeal.gd` coordina le luci, il suono e la camera. `scripts/registry_hall.gd` costruisce l'architettura e istanzia 129 postazioni semplificate con una sola MultiMesh. La postazione centrale conserva il modello Blender. Le altre sono elementi scenici. Lo shader `registry.gdshader` riutilizza la fotografia del Soggetto 0001 e disegna occhio e stendardi. La sala esiste solo nel gioco.
+
+Il ronzio e i relè in `assets/appeal` provengono da una registrazione generata con Sound per questa scena. Il video è una cattura diretta in Godot con un clic e movimenti simulati, a 12 fotogrammi al secondo. Parte poco prima dell'apertura del modulo e include l'audio di gioco.
 
 ## Modificare l'ufficio
 
@@ -113,12 +125,13 @@ Solo per ricostruire da zero il modello parametrico, esegui `blender -b --python
 godot --headless --path . --script res://tests/flow.gd
 godot --headless --path . --script res://tests/crt_input.gd
 godot --headless --path . --script res://tests/inspection.gd
+godot --headless --path . --script res://tests/appeal.gd
 ```
 
-Il primo test controlla la sequenza, la comparsa degli oggetti, il contatto con il piano, l’avanzamento della carta e il blocco dopo la scelta. Il secondo avanza il tempo della scena, proietta i pulsanti nella finestra, invia eventi del mouse e misura lo scarto in pixel nel terminale. Prova tutte e tre le decisioni, inclusa una in primo piano, e controlla i clic mancati fuori dal tubo. Il terzo verifica apertura degli occhi, inseguimento, interruzione e completamento del conteggio, zoom e conservazione della prima decisione.
+Il primo test controlla la sequenza, la comparsa degli oggetti, il contatto con il piano, l’avanzamento della carta e il blocco dopo la scelta. Il secondo avanza il tempo della scena, proietta i pulsanti nella finestra, invia eventi del mouse e misura lo scarto in pixel nel terminale. Prova tutte e tre le decisioni, inclusa una in primo piano, e controlla i clic mancati fuori dal tubo. Il terzo verifica apertura degli occhi, inseguimento, interruzione e completamento del conteggio, zoom e conservazione della prima decisione. Il quarto controlla l’attesa del ricorso, la seconda conferma attraverso il vetro, il timbro, la sala e lo zoom finale su tutti e tre i percorsi.
 
 ## Confronto con il disegno
 
-La vista di gioco è più frontale della reference per leggere il dossier. Le cassettiere e le targhette interpretano la zona sotto il piano, nascosta nel disegno. I fascicoli sono a sinistra per lasciare libero il registro a destra. La seconda maniglia, la pianta priva di ingresso e i numeri ripetuti sulle etichette sono errori intenzionali di ricostruzione. Il coperchio della stampante simula il plexiglas fumé con una superficie opaca riflettente. Le luci supplementari e l'alone della lampada aiutano a mantenere leggibile il terminale in modalità Compatibility. Gli arredi rimangono elementi scenici. La sequenza si conclude con l’esame dell’operatore e gli agganci audio sono ancora vuoti.
+La vista di gioco è più frontale della reference per leggere il dossier. Le cassettiere e le targhette interpretano la zona sotto il piano, nascosta nel disegno. I fascicoli sono a sinistra per lasciare libero il registro a destra. La seconda maniglia, la pianta priva di ingresso e i numeri ripetuti sulle etichette sono errori intenzionali di ricostruzione. Il coperchio della stampante simula il plexiglas fumé con una superficie opaca riflettente. Le luci supplementari e l'alone della lampada aiutano a mantenere leggibile il terminale in modalità Compatibility. Gli arredi rimangono elementi scenici. La sequenza si conclude nella sala. Il sonoro è limitato al ronzio dalla prima decisione in poi e agli effetti del ricorso.
 
 Il vetro è leggermente più ampio e il centro è meno bombato per conservare la leggibilità. Il dorso è più arrotondato e le feritoie hanno un fondo scuro chiuso. L'usura è procedurale, quindi la disposizione dei graffi differisce dal disegno. I render in studio usano Cycles. Nel gioco i riflessi sul tubo sono simulati dallo shader e l'occlusione del mobile è calcolata in esportazione.

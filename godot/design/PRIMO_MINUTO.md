@@ -39,6 +39,17 @@ Il tempo è relativo alla prima decisione. Qualunque esito porta al secondo doss
 
 La macchina trasforma il consenso, dichiarato mancante all'avvio, in una deduzione arbitraria. La scena non raccoglie immagini del giocatore.
 
+## Modulo 04-B
+
+Dopo «CONSENT ........ INFERRED» trascorrono 1,8 secondi. Il giocatore può contestare la decisione. Per presentare il ricorso deve confermare «I AM STILL HERE». Il pulsante occupa lo stesso spazio della domanda di presenza posta al secondo 20. Il sistema aspetta il clic senza limiti di tempo.
+
+| Tempo dal clic | Evento |
+| --- | --- |
+| 0,128 s | Primo scatto. La frase diventa «REQUEST TO REMAIN». Il timbro lo approva. «END OF SHIFT ......... REMOVED». |
+| 2,127 s | Scatta il contattore. Scompaiono le pareti e la camera arretra. |
+| 2,127–7,977 s | Si accendono altre 129 postazioni. Ogni monitor ripete il volto del Soggetto 0001. Il grande occhio segue il puntatore. |
+| Dopo 7,977 s | Il giocatore può rivedere la decisione con il tasto destro. |
+
 ## Stato della realizzazione
 
-La sequenza temporale, il blocco per la presenza, la rivelazione progressiva della stanza, le tre scelte, la stampa e l’esame reciproco sono implementati nel progetto Godot. Il ritratto è una fotografia fittizia generata per il gioco. Le sue trasformazioni sono ancora provvisorie. Gli agganci audio esistono ma non hanno ancora suoni o voce. La luce cresce mentre CRT, scrivania, armadio, stampante e documenti appaiono in momenti distinti. Il gioco dopo l’esame reciproco e la vertical slice di dieci minuti sono ancora da costruire.
+La sequenza temporale, il blocco per la presenza, la rivelazione progressiva della stanza, le tre scelte, la stampa, l’esame reciproco e il ricorso sono implementati nel progetto Godot. Il ritratto è una fotografia fittizia generata per il gioco. Le sue trasformazioni sono ancora provvisorie. Il ricorso ha un ambiente sonoro e un effetto meccanico. Le voci e il sonoro dell’avvio restano da realizzare. La luce cresce mentre CRT, scrivania, armadio, stampante e documenti appaiono in momenti distinti. Il gioco dopo il ricorso e la vertical slice di dieci minuti sono ancora da costruire.

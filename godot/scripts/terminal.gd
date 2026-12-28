@@ -1,5 +1,6 @@
 extends Control
 
+signal appealed
 signal choice_made(choice: String)
 signal hook_requested(name: String)
 signal boot_progress(seconds: float)
@@ -16,6 +17,8 @@ var status_label: Label
 var actions: HBoxContainer
 var result_label: Label
 var presence_button: Button
+var appeal_button: Button
+var appeal_form: Control
 var dossier: Control
 var question: Label
 var state_label: Label
@@ -215,3 +218,40 @@ func show_operator(file: Control) -> void:
 	file.position = Vector2(76,104)
 	file.size = Vector2(624,378)
 	add_child(file)
+
+func offer_appeal() -> void:
+	status_label.text = "C.I.B. / OFFICE OF APPEALS"
+	appeal_form = Control.new()
+	appeal_form.name = "Appeal"
+	appeal_form.size = Vector2(768,576)
+	add_child(appeal_form)
+	_label(appeal_form,"FORM  04-B   /   SUBJECT 0002",Vector2(102,116),21,GREEN)
+	_label(appeal_form,"DISPUTE CONSENT",Vector2(100,160),45,PHOSPHOR)
+	_label(appeal_form,"You have the right to object.",Vector2(101,258),25,AMBER)
+	_label(appeal_form,"To file an appeal, confirm",Vector2(101,314),25,GREEN)
+	_label(appeal_form,"that you are still present.",Vector2(101,348),25,GREEN)
+	appeal_button = _button("I AM STILL HERE",304)
+	appeal_button.position = presence_button.position
+	appeal_button.pressed.connect(_submit_appeal)
+	appeal_form.add_child(appeal_button)
+
+func _submit_appeal() -> void:
+	if not appeal_button.is_visible_in_tree() or appeal_button.disabled:
+		return
+	appeal_button.disabled = true
+	appealed.emit()
+
+func stamp_appeal() -> void:
+	appeal_form.hide()
+	status_label.text = "C.I.B. / PERMANENT RECORD"
+	_label(self,"STATEMENT  0002",Vector2(108,105),21,GREEN)
+	_label(self,"\"I AM STILL HERE\"",Vector2(106,136),32,PHOSPHOR)
+	_label(self,"REQUEST TO REMAIN",Vector2(107,222),38,PHOSPHOR)
+	var seal := _label(self," APPROVED ",Vector2(155,294),73,Color("300600"))
+	var ink := StyleBoxFlat.new()
+	ink.bg_color = Color("ff6941")
+	ink.set_border_width_all(4)
+	ink.border_color = Color("ffb486")
+	seal.add_theme_stylebox_override("normal",ink)
+	seal.rotation = -0.052
+	_label(self,"END OF SHIFT ......... REMOVED",Vector2(108,431),27,AMBER)

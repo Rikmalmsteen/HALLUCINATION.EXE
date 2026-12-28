@@ -74,7 +74,8 @@ func _process(delta: float) -> void:
 	if t >= OPEN and not filed:
 		still = minf(HOLD,still+minf(delta,t-OPEN))
 		filed = still >= HOLD
-	record.update_reading(still/HOLD,target)
+	if record.visible:
+		record.update_reading(still/HOLD,target)
 	for i in 2:
 		var age := t - 0.13 - i*0.59
 		var phase := fposmod(age+1.23,4.35+i*0.41)
