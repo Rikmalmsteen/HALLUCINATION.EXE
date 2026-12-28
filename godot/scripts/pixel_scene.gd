@@ -8,9 +8,14 @@ var box: PanelContainer
 var line: Label
 var button: Button
 var title: Label
+var artwork_material: ShaderMaterial
+var animation_clock := 0.0
+var preview_skip_transition := false
 
 func _ready() -> void:
 	layer = 15
+	if preview_skip_transition:
+		return
 	await get_tree().create_timer(4.0).timeout
 	if not is_inside_tree(): return
 	active = true
@@ -31,6 +36,9 @@ func _build() -> void:
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	artwork_material = ShaderMaterial.new()
+	artwork_material.shader = preload("res://shaders/observer_animation.gdshader")
+	art.material = artwork_material
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(art)
@@ -68,6 +76,11 @@ func _build() -> void:
 	button.pressed.connect(_advance)
 	column.add_child(button)
 	_show_line()
+
+func _process(delta: float) -> void:
+	if artwork_material:
+		animation_clock += delta
+		artwork_material.set_shader_parameter("elapsed", animation_clock)
 
 func _show_line() -> void:
 	var names := ["C.I.B. / AVVISO AL PERSONALE", "C.I.B. / IDENTIFICAZIONE", "L'OSSERVATORE", "C.I.B. / DOSSIER 0002"]
