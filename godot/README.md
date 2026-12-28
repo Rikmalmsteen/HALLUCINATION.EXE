@@ -2,11 +2,13 @@
 
 ![La postazione in Godot alla comparsa del ritratto](../Office/original.png)
 
+**Esame reciproco** · [Video per telefono](../Watch/subject-0002.mp4) · [Gli occhi](../Watch/eyes.png) · [Il verdetto](../Watch/consent.png)
+
 **Ufficio** · [Video per telefono](../Office/postazione-04.mp4) · [Scena Blender completa](../Office/Ufficio-CIB.blend) · [Stampante e bacheca](../Office/stampante.png) · [Archivio](../Office/archivio.png)
 
 **In gioco** · [Presenza](../Office/presence.png) · [Dossier](../Office/dossier.png) · [APPROVE](../Office/approved.png) · [REJECT](../Office/corrected.png) · [LEAVE UNRESOLVED](../Office/unresolved.png)
 
-Il video mostra una partita di prova in Godot, dalla conferma di presenza alla stampa. La ricostruzione della stanza è accelerata. La sequenza è muta.
+Il video dell’ufficio mostra una partita di prova in Godot, dalla conferma di presenza alla stampa. La ricostruzione della stanza è accelerata. La sequenza è muta.
 
 **Scrivania** · [Tre quarti](../Desk/tre-quarti.png) · [Frontale](../Desk/frontale.png) · [Dall'alto](../Desk/piano.png) · [Timbro e registro](../Desk/timbro.png)
 
@@ -17,6 +19,14 @@ Il video mostra una partita di prova in Godot, dalla conferma di presenza alla s
 Apri `project.godot` in Godot 4.7 e premi F5. Al secondo 20 la macchina aspetta il clic su **I AM STILL HERE**. La stanza emerge e il campo si allarga dalla stessa posizione. Al secondo 58, più il tempo di attesa, il CRT mostra il ritratto e tre scelte. **Il tasto destro** alterna la vista della scrivania e il primo piano del vetro dopo la comparsa della scocca. Il tasto sinistro seleziona un pulsante.
 
 Dopo la decisione, la stampante produce una copia della fotografia con lo stesso trattamento mostrato sul CRT e l'esito registrato. Il foglio avanza per 1,23 secondi. Se stai usando il primo piano, premi il tasto destro per rivedere la stanza. Riavvia la scena per esplorare gli altri esiti.
+
+## Esame reciproco
+
+3,6 secondi dopo la scelta la macchina apre il dossier 0002. Ora il soggetto è l’operatore. La frase «I AM STILL HERE» vale come dichiarazione agli atti e il Soggetto 0001 diventa l’esaminatore. Le manopole si aprono con un breve sfasamento. Muovi il puntatore per spostare lo sguardo e azzerare la misura di immobilità. Il tasto destro alterna la stanza e il primo piano degli occhi.
+
+Dopo tre secondi di immobilità il terminale deduce il consenso. Il verdetto sul Soggetto 0001 resta quello stampato. I movimenti successivi continuano a guidare gli occhi. La sagoma è disegnata in Godot e reagisce alle coordinate del puntatore nella finestra. Non vengono usati fotocamera o microfono.
+
+Il filmato di questa scena è una cattura muta con movimenti del mouse simulati. `inspection.gd` posiziona due superfici convesse sulle manopole in base ai valori di `build_workstation.py`. `inspection.gdshader` disegna iridi e palpebre e `operator_file.gd` disegna il secondo dossier. Gli occhi appaiono solo in Godot.
 
 ## Modificare l'ufficio
 
@@ -102,12 +112,13 @@ Solo per ricostruire da zero il modello parametrico, esegui `blender -b --python
 ```sh
 godot --headless --path . --script res://tests/flow.gd
 godot --headless --path . --script res://tests/crt_input.gd
+godot --headless --path . --script res://tests/inspection.gd
 ```
 
-Il primo test controlla la sequenza, la comparsa degli oggetti, il contatto con il piano, l’avanzamento della carta e il blocco dopo la scelta. Il secondo avanza il tempo della scena, proietta i pulsanti nella finestra, invia eventi del mouse e misura lo scarto in pixel nel terminale. Prova tutte e tre le decisioni, inclusa una in primo piano, e controlla i clic mancati fuori dal tubo.
+Il primo test controlla la sequenza, la comparsa degli oggetti, il contatto con il piano, l’avanzamento della carta e il blocco dopo la scelta. Il secondo avanza il tempo della scena, proietta i pulsanti nella finestra, invia eventi del mouse e misura lo scarto in pixel nel terminale. Prova tutte e tre le decisioni, inclusa una in primo piano, e controlla i clic mancati fuori dal tubo. Il terzo verifica apertura degli occhi, inseguimento, interruzione e completamento del conteggio, zoom e conservazione della prima decisione.
 
 ## Confronto con il disegno
 
-La vista di gioco è più frontale della reference per leggere il dossier. Le cassettiere e le targhette interpretano la zona sotto il piano, nascosta nel disegno. I fascicoli sono a sinistra per lasciare libero il registro a destra. La seconda maniglia, la pianta priva di ingresso e i numeri ripetuti sulle etichette sono errori intenzionali di ricostruzione. Il coperchio della stampante simula il plexiglas fumé con una superficie opaca riflettente. Le luci supplementari e l'alone della lampada aiutano a mantenere leggibile il terminale in modalità Compatibility. Gli arredi rimangono elementi scenici. La sequenza si conclude con la stampa e gli agganci audio sono ancora vuoti.
+La vista di gioco è più frontale della reference per leggere il dossier. Le cassettiere e le targhette interpretano la zona sotto il piano, nascosta nel disegno. I fascicoli sono a sinistra per lasciare libero il registro a destra. La seconda maniglia, la pianta priva di ingresso e i numeri ripetuti sulle etichette sono errori intenzionali di ricostruzione. Il coperchio della stampante simula il plexiglas fumé con una superficie opaca riflettente. Le luci supplementari e l'alone della lampada aiutano a mantenere leggibile il terminale in modalità Compatibility. Gli arredi rimangono elementi scenici. La sequenza si conclude con l’esame dell’operatore e gli agganci audio sono ancora vuoti.
 
 Il vetro è leggermente più ampio e il centro è meno bombato per conservare la leggibilità. Il dorso è più arrotondato e le feritoie hanno un fondo scuro chiuso. L'usura è procedurale, quindi la disposizione dei graffi differisce dal disegno. I render in studio usano Cycles. Nel gioco i riflessi sul tubo sono simulati dallo shader e l'occlusione del mobile è calcolata in esportazione.

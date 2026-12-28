@@ -26,6 +26,19 @@ Il tempo sotto è il **tempo della sequenza**, non il tempo trascorso dal giocat
 
 La scelta è definitiva per questa sessione. Il ritratto passa da ORIGINAL a APPROVED, CORRECTED o UNRESOLVED e il sistema risponde. A sinistra la stampante fa avanzare una copia della fotografia con il medesimo esito. Sotto il ritratto compare la dicitura «COPY 1 OF 1 / DO NOT DUPLICATE».
 
+## Esame reciproco
+
+Il tempo è relativo alla prima decisione. Qualunque esito porta al secondo dossier.
+
+| Tempo | Evento |
+| --- | --- |
+| 0–1,23 s | La stampante emette la copia definitiva del ritratto 0001. |
+| 3,60 s | Il terminale archivia la conferma di presenza come dichiarazione del Soggetto 0002. Il Soggetto 0001 viene assegnato alla revisione dell'operatore. |
+| 3,60–5,25 s | La luce cala, la vista si avvicina al CRT e le due manopole si aprono. Gli occhi reagiscono al puntatore. |
+| Da 5,25 s | Il sistema richiede immobilità. Spostare il puntatore oltre la soglia di tolleranza fa ripartire il conteggio. Dopo 3 secondi di immobilità compare «CONSENT ........ INFERRED». |
+
+La macchina trasforma il consenso, dichiarato mancante all'avvio, in una deduzione arbitraria. La scena non raccoglie immagini del giocatore.
+
 ## Stato della realizzazione
 
-La sequenza temporale, il blocco per la presenza, la rivelazione progressiva della stanza, le tre scelte e la stampa sono implementati nel progetto Godot. Il ritratto è una fotografia fittizia generata per il gioco. Le sue trasformazioni sono ancora provvisorie. Gli agganci audio esistono ma non hanno ancora suoni o voce. La luce cresce mentre CRT, scrivania, armadio, stampante e documenti appaiono in momenti distinti. Il gioco dopo la prima scelta e la vertical slice di dieci minuti sono ancora da costruire.
+La sequenza temporale, il blocco per la presenza, la rivelazione progressiva della stanza, le tre scelte, la stampa e l’esame reciproco sono implementati nel progetto Godot. Il ritratto è una fotografia fittizia generata per il gioco. Le sue trasformazioni sono ancora provvisorie. Gli agganci audio esistono ma non hanno ancora suoni o voce. La luce cresce mentre CRT, scrivania, armadio, stampante e documenti appaiono in momenti distinti. Il gioco dopo l’esame reciproco e la vertical slice di dieci minuti sono ancora da costruire.

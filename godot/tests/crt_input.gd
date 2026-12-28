@@ -63,6 +63,8 @@ func _exercise(index: int) -> String:
 		await _settle("dossier")
 	if not _press(terminal.actions.get_child(index)):
 		return "Decision button not mapped to its displayed position"
+	# Freeze the next file while taking the original verdict snapshots.
+	office.inspection.set_process(false)
 	office.paper_feed.custom_step(1.5)
 	if index == 1:
 		await _settle("verdict")

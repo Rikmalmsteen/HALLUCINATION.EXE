@@ -2,7 +2,7 @@
 
 Prototype and design workspace for a surreal satirical horror game about an AI trying to reconstruct a contradictory human being.
 
-[Watch the 14-second office preview](Office/postazione-04.mp4) · [Open the Godot project guide and gallery](godot/README.md)
+[Watch Reciprocal Review](Watch/subject-0002.mp4) · [Watch the first decision](Office/postazione-04.mp4) · [Open the Godot project guide and gallery](godot/README.md)
 
 ![Station 04 at the first decision in Godot 4](Office/original.png)
 
@@ -23,6 +23,7 @@ The first playable target is a vertical slice:
 - `design/GDD_PROVVISORIO.md` — current game design document
 - `prototypes/browser/` — playable browser prototype
 - `godot/` — first playable minute, tests, Blender sources and export scripts
+- `Watch/` — post-decision sequence in Godot 4
 - `Office/` — gameplay captures, a time-compressed silent preview and two prop studies
 
-The browser prototype is a mechanics test. The Godot 4 build runs through the first decision and prints the resulting portrait.
+The browser prototype is a mechanics test. The Godot 4 build prints the first verdict, then opens a second file on the operator.

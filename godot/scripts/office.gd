@@ -8,9 +8,11 @@ const CABINET = preload("res://assets/workstation/workstation.glb")
 const DESK = preload("res://assets/desk/desk.glb")
 const INTERIOR = preload("res://assets/office/office.glb")
 const Receipt = preload("res://scripts/receipt.gd")
+const Inspection = preload("res://scripts/inspection.gd")
 const TOP_HEIGHT := 0.98
 const CRT_SCALE := 0.49
 
+var inspection := Inspection.new()
 var pointer: CRTPointer
 var glass := ShaderMaterial.new()
 var edge_light: OmniLight3D
@@ -36,6 +38,7 @@ var reveal_props: Array[Dictionary] = []
 func _ready() -> void:
 	build_room()
 	build_terminal()
+	add_child(inspection)
 	intelligence.decided.connect(_on_decided)
 
 func build_interior() -> void:
@@ -174,11 +177,18 @@ func _reveal_room(seconds: float) -> void:
 		prop.node.visible = seconds >= prop.at
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		inspection.point(event.position)
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		if event.pressed:
 			if terminal.elapsed < 23.0: return
 			close_up = not close_up
-			_frame_tube(terminal.elapsed)
+			if inspection.record:
+				inspection.auto_frame = false
+			if close_up and inspection.record:
+				inspection.frame(1.0)
+			else:
+				_frame_tube(terminal.elapsed)
 	elif event is InputEventMouse:
 		pointer.forward(event)
 
@@ -192,6 +202,7 @@ func _on_decided(state: String) -> void:
 	paper.set_shader_parameter("sheet", copy.get_texture())
 	room_change.visible = true
 	audio_hooks.play_hook("printer")
+	inspection.begin()
 	paper_feed = create_tween()
 	paper_feed.tween_method(_advance_paper, 0.0, 1.0, 1.23)
 

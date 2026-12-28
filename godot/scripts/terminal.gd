@@ -207,3 +207,11 @@ func show_result(state: String, message: String) -> void:
 	result_label.text = message
 	result_label.add_theme_color_override("font_color", AMBER)
 	hook_requested.emit("corrupted_voice")
+
+func show_operator(file: Control) -> void:
+	dossier.hide()
+	actions.hide()
+	status_label.text = "C.I.B. / RECIPROCAL REVIEW"
+	file.position = Vector2(76,104)
+	file.size = Vector2(624,378)
+	add_child(file)
