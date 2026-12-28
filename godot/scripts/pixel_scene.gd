@@ -1,6 +1,7 @@
 extends CanvasLayer
 
-const BACKDROP = preload("res://assets/pixel/observer.png")
+const BACKDROP = preload("res://assets/pixel/office_background.png")
+const OBSERVER_FRAMES = preload("res://assets/pixel/observer_frames.png")
 var active := false
 var phase := 0
 var transition := ShaderMaterial.new()
@@ -8,8 +9,8 @@ var box: PanelContainer
 var line: Label
 var button: Button
 var title: Label
-var artwork_material: ShaderMaterial
 var animation_clock := 0.0
+var observer_atlas: AtlasTexture
 var preview_skip_transition := false
 
 func _ready() -> void:
@@ -36,12 +37,24 @@ func _build() -> void:
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	artwork_material = ShaderMaterial.new()
-	artwork_material.shader = preload("res://shaders/observer_animation.gdshader")
-	art.material = artwork_material
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(art)
+	# Four independently drawn poses, sequenced over a fixed background.
+	observer_atlas = AtlasTexture.new()
+	observer_atlas.atlas = OBSERVER_FRAMES
+	observer_atlas.region = Rect2(0, 0, 546, 720)
+	var monster := TextureRect.new()
+	monster.texture = observer_atlas
+	monster.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	monster.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	monster.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	monster.anchor_left = 0.62
+	monster.anchor_right = 0.94
+	monster.anchor_top = 0.01
+	monster.anchor_bottom = 0.76
+	monster.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(monster)
 	box = PanelContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	box.offset_left = 40
@@ -78,9 +91,17 @@ func _build() -> void:
 	_show_line()
 
 func _process(delta: float) -> void:
-	if artwork_material:
+	if observer_atlas:
 		animation_clock += delta
-		artwork_material.set_shader_parameter("elapsed", animation_clock)
+		var cycle := fposmod(animation_clock, 4.8)
+		var frame := 0
+		if cycle >= 4.35 and cycle < 4.50:
+			frame = 2
+		elif cycle >= 3.1:
+			frame = 3
+		elif cycle >= 1.4:
+			frame = 1
+		observer_atlas.region = Rect2(frame * 546, 0, 546, 720)
 
 func _show_line() -> void:
 	var names := ["C.I.B. / AVVISO AL PERSONALE", "C.I.B. / IDENTIFICAZIONE", "L'OSSERVATORE", "C.I.B. / DOSSIER 0002"]

@@ -19,6 +19,15 @@ func _run() -> void:
 	await create_timer(6.6).timeout
 	var scene = office.pixel_scene
 	assert(scene.active and scene.button.visible and scene.phase == 0)
+	assert(scene.observer_atlas and scene.observer_atlas.atlas)
+	scene.animation_clock = 0.0
+	scene._process(0.1)
+	assert(scene.observer_atlas.region.position.x == 0.0)
+	scene._process(1.5)
+	assert(scene.observer_atlas.region.position.x == 546.0)
+	scene.animation_clock = 4.36
+	scene._process(0.01)
+	assert(scene.observer_atlas.region.position.x == 1092.0)
 	for i in 3:
 		await process_frame
 		_click(scene.button.get_global_rect().get_center())

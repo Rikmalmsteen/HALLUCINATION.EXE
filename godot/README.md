@@ -1,8 +1,8 @@
 # HALLUCINATION.EXE — postazione 04
 
-**Prova pixel art** · [Animazione dell'Osservatore](../Pixel/animazione.mp4) · [Video della transizione](../Pixel/observer.mp4) · [L'Osservatore](../Pixel/scena-155.png)
+**Prova pixel art** · [Osservatore a fotogrammi](../Pixel/livelli.mp4) · [Video della transizione precedente](../Pixel/observer.mp4)
 
-Dopo la rivelazione della sala, attendi quattro secondi. La vista 3D si scompone e appare l'Osservatore, tratto dal bestiario. Il pulsante CONTINUA fa avanzare il dialogo. Un effetto in tempo reale anima la palpebra, il riflesso dell'occhio e la luce del terminale sull'illustrazione 2D. Il corpo rimane statico. La sequenza si conclude con il dossier 0002. Il primo video è muto e monta le schermate corrette del dialogo dopo la transizione registrata nel gioco.
+Dopo la rivelazione della sala, attendi quattro secondi. La vista 3D si scompone e appare l'Osservatore, tratto dal bestiario. Il pulsante CONTINUA fa avanzare il dialogo. Lo sfondo è fisso e il mostro è una texture trasparente separata con quattro pose. I fotogrammi si alternano in Godot e uno chiude l'occhio. La sequenza si conclude con il dossier 0002. Il video dei livelli è muto.
 
 ![La postazione in Godot alla comparsa del ritratto](../Office/original.png)
 
