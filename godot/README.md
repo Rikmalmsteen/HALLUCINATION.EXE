@@ -1,5 +1,9 @@
 # HALLUCINATION.EXE — postazione 04
 
+**Prova pixel art** · [Video della transizione](../Pixel/observer.mp4) · [L'Osservatore](../Pixel/scena-155.png)
+
+Dopo la rivelazione della sala, attendi quattro secondi. La vista 3D si scompone e appare l'Osservatore, tratto dal bestiario. Il pulsante CONTINUA fa avanzare il dialogo. Questa prova usa un'illustrazione statica per la scena 2D e un effetto in tempo reale per la transizione. La sequenza si conclude con il dossier 0002. Il video è muto e monta le schermate corrette del dialogo dopo la transizione registrata nel gioco.
+
 ![La postazione in Godot alla comparsa del ritratto](../Office/original.png)
 
 **Il ricorso** · [Video con audio](../Appeal/shift.mp4) · [Modulo](../Appeal/form.png) · [Timbro](../Appeal/stamp.png) · [Sala](../Appeal/hall.png)

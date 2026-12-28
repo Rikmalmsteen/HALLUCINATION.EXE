@@ -9,12 +9,14 @@ const DESK = preload("res://assets/desk/desk.glb")
 const INTERIOR = preload("res://assets/office/office.glb")
 const Receipt = preload("res://scripts/receipt.gd")
 const Inspection = preload("res://scripts/inspection.gd")
+const PixelScene = preload("res://scripts/pixel_scene.gd")
 const Appeal = preload("res://scripts/appeal.gd")
 const TOP_HEIGHT := 0.98
 const CRT_SCALE := 0.49
 
 var appeal := Appeal.new()
 var inspection := Inspection.new()
+var pixel_scene: CanvasLayer
 var pointer: CRTPointer
 var glass := ShaderMaterial.new()
 var edge_light: OmniLight3D
@@ -180,6 +182,8 @@ func _reveal_room(seconds: float) -> void:
 		prop.node.visible = seconds >= prop.at
 
 func _unhandled_input(event: InputEvent) -> void:
+	if pixel_scene and pixel_scene.active:
+		return
 	if event is InputEventMouse:
 		inspection.point(event.position)
 		appeal.track(inspection.target)
@@ -216,3 +220,9 @@ func _on_decided(state: String) -> void:
 
 func _advance_paper(distance: float) -> void:
 	paper.set_shader_parameter("feed", distance)
+
+func begin_pixel_scene() -> void:
+	if pixel_scene:
+		return
+	pixel_scene = PixelScene.new()
+	add_child(pixel_scene)

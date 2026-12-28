@@ -69,6 +69,7 @@ func _process(delta: float) -> void:
 	if u >= 1.0:
 		complete = true
 		office.close_up = false
+		office.begin_pixel_scene()
 		set_process(false)
 
 func submit() -> void:
